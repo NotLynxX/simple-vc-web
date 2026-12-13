@@ -1,0 +1,36 @@
+# settings for the simple-vc-web.com worker.
+# fill in the two lines marked FILL IN, then run:  npx wrangler deploy
+
+name = "simple-vc-web-hub"
+main = "dist/worker.js"
+compatibility_date = "2025-09-01"
+account_id = "YOUR_ACCOUNT_ID"
+workers_dev = false
+
+# simple-vc-web.com itself, and every server's address under it
+routes = [
+  { pattern = "simple-vc-web.com", custom_domain = true },
+  { pattern = "*.simple-vc-web.com/*", zone_name = "simple-vc-web.com" }
+]
+
+# where the list of servers is kept
+[[kv_namespaces]]
+binding = "SERVERS"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[vars]
+DOMAIN = "simple-vc-web.com"
+ACCOUNT_ID = "YOUR_ACCOUNT_ID"
+ZONE_ID = "YOUR_ZONE_ID"
+MAX_SERVERS = "180"
+MAX_PER_IP_PER_DAY = "3"
+MAX_NEW_PER_DAY = "50"
+FORGET_AFTER_DAYS = "45"
+
+# once a day: remove servers that haven't been online for a long time
+[triggers]
+crons = ["0 4 * * *"]
+
+# CF_API_TOKEN and ADMIN_KEY are secrets, so they don't go in this file. add them with:
+#   npx wrangler secret put CF_API_TOKEN
+#   npx wrangler secret put ADMIN_KEY
