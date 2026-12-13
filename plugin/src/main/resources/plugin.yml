@@ -1,0 +1,20 @@
+name: SimpleVCWeb
+version: 2.0.0
+main: com.simplevcweb.SimpleVCWeb
+api-version: '1.21'
+author: simple-vc-web
+website: https://simple-vc-web.com
+description: Talk in Simple Voice Chat from a web page, no mod needed.
+depend: [voicechat]
+commands:
+  voice:
+    description: Get your voice chat link and code
+    aliases: [vc, webvoice]
+    usage: /voice  (or /voice reset for a new code)
+permissions:
+  simplevcweb.bypass:
+    description: Play without setting up voice chat
+    default: false
+  simplevcweb.admin:
+    description: /voice who, address, require, reconnect, reload
+    default: op

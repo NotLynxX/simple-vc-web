@@ -1,0 +1,59 @@
+# SimpleVCWeb
+# Lets players without the Simple Voice Chat mod talk from a web page.
+# Your server gets its own address like yourserver.simple-vc-web.com. Players open it and type
+# the code they get in chat (or click the link, or scan the QR code on the map they get).
+# Players who have the mod are never asked to do anything.
+
+# Your server's name. It shows at the top of the voice page.
+server-name: "My Server"
+
+# true = players without the mod can't move until they open the voice page
+# (picking "just let me listen" counts). false = voice is optional.
+# You can also change this in game with /voice require on or /voice require off
+require-setup: true
+
+# How long to wait for the mod to connect after someone joins, before asking them to use the web page.
+mod-check-seconds: 4
+
+# If someone's voice page closes (tab closed, wifi drop), they keep playing this long before being frozen again.
+reconnect-grace-seconds: 30
+
+# If the voice address isn't working at all, let everyone play instead of keeping them frozen.
+let-players-play-if-voice-is-down: true
+
+# How often frozen players get the link again in chat, in seconds.
+remind-seconds: 30
+
+# Commands frozen players can still use.
+allowed-commands: [voice, msg, tell, w, r, reply, m, help, login, l, register, reg]
+
+# Give frozen players a map with a QR code of their link: bedrock (only Bedrock players), everyone, or off.
+qr-map: bedrock
+
+# If your server has its own menu made with dialogs (a datapack), put its id here, like "mymenu:main".
+# The voice window will get a Back button that opens it. Leave empty for a Close button.
+menu-dialog: ""
+
+address:
+  # The first part of your voice address: <name>.simple-vc-web.com
+  # Leave empty to make one from server-name. This is only used the first time.
+  name: ""
+  # The service that gives out addresses. Don't change this unless you run your own.
+  hub: "https://simple-vc-web.com"
+  # Advanced: use your own https address instead (it has to forward to this server's web port).
+  # When this is set, simple-vc-web.com isn't used at all.
+  public-url: ""
+
+web:
+  # Where the voice page listens on this computer. Leave these unless you use public-url.
+  bind: 127.0.0.1
+  port: 0
+
+connection:
+  # auto, http2 or quic. If /voice address says it can't connect, try http2.
+  protocol: auto
+
+groups:
+  # true = every voice chat group works the same way: you hear your group and people near you,
+  # but only your group hears you. Groups made with the mod as "open" or "isolated" get changed to this.
+  only-members-hear-you: true

@@ -1,0 +1,3 @@
+QR code generator: Copyright (c) Project Nayuki. MIT License. https://www.nayuki.io/page/qr-code-generator-library
+Minecraft font: public domain. https://www.fontspace.com/minecraft-font-f28180
+Minecraft Ten font: freeware, non-commercial. https://www.fontspace.com/minecraft-ten-font-f40317
